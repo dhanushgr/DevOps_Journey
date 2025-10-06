@@ -1,0 +1,131 @@
+----------Docker----------
+
+Docker is an open-source platform that enables developers to build deploy and manage applications using containers.
+
+introduction:
+suppose if i have an application in my system and those related files.
+	I have Linux machine with node v1.6 and mongoDB v4.2
+	But my frnd has MAC and installs node v2.0 and and mongoDB v6 to run the same application
+Sometimes, it may not run in other computer but it runs in my computer.
+Docker solves this issue "It works on my machine"
+
+problems that docker solves:
+	- we should install every dependencies manually
+	- manual error and time consuming
+	- change of version in dependencies can rise new bugs
+	- different OS version can interrupt CLI commands and working process
+
+
+Docker Container:
+A single unit which has our application along with dependencies
+
+
+Properties of Docker:
+portable through docker image
+Light weight
+
+we could have different version of dependencies to run those respective containers which does not depend on host machine(local computer) version.
+eg: we could have mongoDB v4.0 and v5.0 both.
+v4.0 is of local system
+but v5.0 is of the container
+Both doesnot collide and runs seperately.
+you can use your system default version (V4.0) to all the other projects and use v5.0 to the specific project in that container.
+
+
+Docker Image:
+It is an executible file which has instructinos to build container..
+Image and Container
+Class and Object
+are similar in nature.
+
+Image is just the instructions on how to build a container and what all should be in it.
+you can create multiple containers with a single image.
+just like we could create multiple objects of a single class.
+
+Usually you work on a container put(push) that to the image and sent it to the other users in the form of image.
+The other users create contianers using your image and works on that.
+
+
+Docker Commands:
+
+docker pull image_name
+	it will pull the image from the docker hub to your local machine. It can be any image
+
+docker images
+	it will list all the images in your local system
+
+docker run image_name
+	it will create a container of the specific image mentioned
+
+docker run -it image_name
+	it will create and run the container in the interactive mode(-it)
+	you will go inside the terminal of the container
+	-i(interactive)- keeps the container standard input(stdin) open, allowing you to interact with it
+	-t(Pseudo-TTY): allocates a terminal interface so you get a formatted command prompt inside the container.
+	-it: lets you run a container in a way that feels like your inside a regular terminal session
+
+	the above command cretaes a contaienr of the image . it finds the image locally in system , if it doesnot find it there it will fetch the image from the dockerhub and will create a container. you can see the container  in the dockerhub.
+	dockerhub is just like a github.
+
+exit
+	exits from the interactive mode and go to the default terminal of the docker.
+
+docker ps -a
+	list all the containers 
+
+docker ps
+	list all the containers which are active right now.
+
+docker start cont_name/cont_id
+	used to restart the container
+
+docker stop cont_name/cont_id
+	used to stop the running container
+
+docker rm cont_name/cont_id
+	used to remove/delete the container
+
+docker rmi image_name/image_id
+	used to remove/delete the image
+
+	if you want to delte the image , you should first delete all the containers created through the specific image.
+
+docker pull image_name:version
+	you can pull the exact version of the image by mentioning it.
+
+docker run -d image_name
+	you can create the container and make it run in the background
+	-d: running container in background(detached mode)
+
+docker run --name cont_name -d image_name
+	you can give the custom name to the container by this command.
+	you can only give the name and the portbinding to the container when it is being created only.
+	you cant edit the name and the port number after the container is created.
+
+
+Docker Image layers:
+	when we create a new container, a new writable layer(called container layer) is added on top of underlying layer.
+	Ther will be always a base layer, and 2 or more layers on top of it(which are for eg., v1.0 or v2.0 and etc) and the final layer will be the container.
+
+	lets consider you already have a image of Mysql v8.0. now you want to pull a new image of version 11.0. Now, the already existing layers of v8.0 will be already present in your local system. so when you pull the new image, it will pull only those layers which are not in there.
+
+
+Port Binding:
+	the ports are present in our local system eg., 8080, 8000, 5000
+	the ports are also present in every container that we create.eg., 3306
+	the port number maybe same for 2 or more containers like 3306 of container1 and 3306 of container2. but both are different.
+	we can bind the local systems port to the container's port.
+	so that if the http request send to the local system, it will forward it to the container's port.
+
+	-phostport:containerport
+
+	docker run -postport:containerport Image_name
+
+
+Troubleshoot Commands:
+	Docker logs cont_id
+		shows the log of that particular container.
+
+	Docker exec -it cont_id /bin/bash
+	Docker exec -it cont_id /bin/sh
+		allows us to run additional commands on an already running container.
